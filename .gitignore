@@ -11,3 +11,4 @@ node_modules/
 recordings/
 n8n-server.log
 n8n-server.err
+video/preview-*.png
