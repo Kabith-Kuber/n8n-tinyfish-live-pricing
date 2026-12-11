@@ -1,0 +1,119 @@
+{
+  "name": "TinyFish × n8n — Live Pricing Intelligence",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Run live check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{url:'https://www.notion.com/pricing',goal:'Visit the live Notion pricing page. Navigate billing options if needed. Return ONLY a JSON object with company, checked_at, and plans array. Each plan must have name, monthly_price, annual_price, and source_url. Use displayed values and units; say custom if no public price. Do not invent a price.'}}];"
+      },
+      "id": "define-task",
+      "name": "Define research task",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://agent.tinyfish.ai/v1/automation/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.TINYFISH_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({url: $json.url, goal: $json.goal}) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "tinyfish-live-web",
+      "name": "TinyFish checks live site",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\nconst payload = $input.first().json;\nif (payload.status !== 'COMPLETED') throw new Error('TinyFish did not complete: ' + String(payload.status));\nconst result = typeof payload.resultJson === 'string' ? JSON.parse(payload.resultJson) : (payload.resultJson ?? payload.result);\nconst plans = result?.plans;\nif (!Array.isArray(plans) || !plans.length) throw new Error('No plans returned');\nconst rows = plans.map(plan => {\n  const source = String(plan.source_url ?? '');\n  if (!source.startsWith('https://www.notion.com/') && !source.startsWith('https://notion.com/')) throw new Error('Unexpected source: ' + source);\n  return { name: String(plan.name), monthly: String(plan.monthly_price), annual: String(plan.annual_price), source };\n});\nconst checked = new Date().toISOString();\nconst markdown = ['# Live Notion pricing check', 'Checked: ' + checked, 'Run ID: ' + (payload.runId ?? 'not returned'), '', '| Plan | Monthly billing | Annual billing | Source |', '| --- | --- | --- | --- |', ...rows.map(p => '| ' + p.name + ' | ' + p.monthly + ' | ' + p.annual + ' | [Live page](' + p.source + ') |')].join('\\n');\nreturn [{ json: { checked_at: checked, run_id: payload.runId ?? null, plan_count: rows.length, plans: rows, markdown } }];\n"
+      },
+      "id": "verify-report",
+      "name": "Validate and format report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Run live check": {
+      "main": [
+        [
+          {
+            "node": "Define research task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define research task": {
+      "main": [
+        [
+          {
+            "node": "TinyFish checks live site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TinyFish checks live site": {
+      "main": [
+        [
+          {
+            "node": "Validate and format report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "versionId": "2b8e9fc8-2d0d-4cae-9e79-f2be3884ef6b",
+  "id": "Kli2Lx6QgFNqPug3"
+}

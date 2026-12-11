@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-11T06:57:39.344Z",
+  "run_id": null,
+  "plan_count": 4,
+  "plans": [
+    {
+      "name": "Free",
+      "monthly": "$0.00",
+      "annual": "$0.00",
+      "source": "https://www.notion.com/pricing"
+    },
+    {
+      "name": "Plus",
+      "monthly": "$12.00",
+      "annual": "$10.00",
+      "source": "https://www.notion.com/pricing"
+    },
+    {
+      "name": "Business",
+      "monthly": "$24.00",
+      "annual": "$20.00",
+      "source": "https://www.notion.com/pricing"
+    },
+    {
+      "name": "Enterprise",
+      "monthly": "Custom",
+      "annual": "Custom",
+      "source": "https://www.notion.com/pricing"
+    }
+  ],
+  "markdown": "# Live Notion pricing check\nChecked: 2026-12-11T06:57:39.344Z\nRun ID: not returned\n\n| Plan | Monthly billing | Annual billing | Source |\n| --- | --- | --- | --- |\n| Free | $0.00 | $0.00 | [Live page](https://www.notion.com/pricing) |\n| Plus | $12.00 | $10.00 | [Live page](https://www.notion.com/pricing) |\n| Business | $24.00 | $20.00 | [Live page](https://www.notion.com/pricing) |\n| Enterprise | Custom | Custom | [Live page](https://www.notion.com/pricing) |"
+}

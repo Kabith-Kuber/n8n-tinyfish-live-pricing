@@ -1,0 +1,7 @@
+const details=[
+  {tag:'N8N / START',title:'A run starts on demand.',copy:'The manual trigger makes the full sequence easy to inspect during a demo. It can be replaced with a schedule or webhook for production use.',owner:'OWNED BY N8N'},
+  {tag:'N8N / INSTRUCTION',title:'Give the browser a precise job.',copy:'The task names the live Notion pricing page and requests a structured list of plans, both billing options, and source URLs. It explicitly asks for no invented prices.',owner:'OWNED BY N8N'},
+  {tag:'TINYFISH / LIVE WEB',title:'TinyFish does the web work.',copy:'n8n sends the task to TinyFish. TinyFish navigates the live page, reads the displayed plans, and returns structured data. The API key stays on the n8n server.',owner:'OWNED BY TINYFISH'},
+  {tag:'N8N / OUTPUT',title:'Check it before it moves on.',copy:'The final node requires plan names, prices, and a Notion source URL. It formats a compact Markdown report and rejects incomplete responses.',owner:'OWNED BY N8N'}
+];
+document.querySelectorAll('.step').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.step.selected')?.classList.remove('selected');button.classList.add('selected');const d=details[Number(button.dataset.step)];document.querySelector('#detail-tag').textContent=d.tag;document.querySelector('#detail-title').textContent=d.title;document.querySelector('#detail-copy').textContent=d.copy;document.querySelector('#detail-owner').textContent=d.owner;}));
