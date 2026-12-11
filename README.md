@@ -30,13 +30,9 @@ The nodes are: **Run live check** → **Define research task** → **TinyFish: b
 
 The workflow sends the URL and task to `https://agent.tinyfish.ai/v1/automation/run`. It does not contain an API key. The public site contains only the saved run and the importable workflow.
 
-## Demo assets
+## Explore the result
 
-- **Uncut run recording:** [link to be added after capture]
-- **60–90 second partner demo:** [link to be added after edit]
-- **Public click-through demo:** [tinyfish-demo-gilt.vercel.app](https://tinyfish-demo-gilt.vercel.app)
-
-The short video should open with the problem in the first seconds, show the n8n canvas and TinyFish doing real web work, then end on the validated output and a clear partnership callout. Captions should carry the story without sound. The uncut recording must show a fresh run from start through final result; the saved JSON alone is not a substitute.
+The [interactive demo](https://tinyfish-demo-gilt.vercel.app) lets you step through the four nodes, compare monthly and annual pricing, inspect the task and saved JSON, and copy the source-linked report. It reads the committed [`live-run.json`](examples/live-run.json); visiting the site does not launch a new TinyFish run. Run the importable workflow in n8n to perform a fresh live check.
 
 ## Source
 
