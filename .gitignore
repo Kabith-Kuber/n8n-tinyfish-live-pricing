@@ -8,3 +8,6 @@ report-code.js
 .env.*
 node_modules/
 .vercel/
+recordings/
+n8n-server.log
+n8n-server.err
