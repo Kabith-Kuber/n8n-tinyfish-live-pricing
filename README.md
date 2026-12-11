@@ -1,6 +1,6 @@
 # TinyFish × n8n: a live pricing check
 
-An importable n8n workflow asks TinyFish to visit [Notion's live pricing page](https://www.notion.com/pricing), extract the displayed plans and billing options, and return a source-linked report. The [public demo](https://tinyfish-demo.vercel.app) walks through the four nodes and replays a **saved, successful run**. The demo page itself does not call TinyFish or claim to show current prices.
+An importable n8n workflow asks TinyFish to visit [Notion's live pricing page](https://www.notion.com/pricing), extract the displayed plans and billing options, and return a source-linked report. The [public demo](https://tinyfish-demo-gilt.vercel.app) walks through the four nodes and replays a **saved, successful run**. The demo page itself does not call TinyFish or claim to show current prices.
 
 ## Why n8n
 
@@ -34,7 +34,7 @@ The workflow sends the URL and task to `https://agent.tinyfish.ai/v1/automation/
 
 - **Uncut run recording:** [link to be added after capture]
 - **60–90 second partner demo:** [link to be added after edit]
-- **Public click-through demo:** [tinyfish-demo.vercel.app](https://tinyfish-demo.vercel.app)
+- **Public click-through demo:** [tinyfish-demo-gilt.vercel.app](https://tinyfish-demo-gilt.vercel.app)
 
 The short video should open with the problem in the first seconds, show the n8n canvas and TinyFish doing real web work, then end on the validated output and a clear partnership callout. Captions should carry the story without sound. The uncut recording must show a fresh run from start through final result; the saved JSON alone is not a substitute.
 
@@ -43,3 +43,4 @@ The short video should open with the problem in the first seconds, show the n8n 
 - [TinyFish API](https://docs.tinyfish.ai/)
 - [TinyFish n8n integration](https://github.com/tinyfish-io/tinyfish-web-agent-integrations/tree/main/n8n)
 - [n8n documentation](https://docs.n8n.io/)
+
